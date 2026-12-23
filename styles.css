@@ -189,6 +189,51 @@ a {
   border-bottom-color: var(--timber-rule);
 }
 
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-shrink: 0;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.lang-switch a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.18rem;
+  text-decoration: none;
+  color: var(--ink-muted);
+  border-bottom: 1.5px solid transparent;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.lang-switch a:hover,
+.lang-switch a:focus-visible {
+  color: var(--ink);
+  border-bottom-color: var(--timber-rule);
+}
+
+.lang-switch a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--timber-ink);
+}
+
+.lang-sep {
+  color: var(--rule-strong);
+  user-select: none;
+}
+
 .header-repo {
   display: inline-flex;
   align-items: center;
@@ -745,7 +790,7 @@ a {
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 920px) {
   .header-inner {
     flex-wrap: wrap;
     row-gap: 0.6rem;
@@ -771,7 +816,9 @@ a {
   .band {
     scroll-margin-top: 7.25rem;
   }
+}
 
+@media (max-width: 760px) {
   .two-col-notes {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
@@ -802,8 +849,29 @@ a {
 }
 
 @media (max-width: 480px) {
+  .header-inner {
+    gap: 0.55rem 0.65rem;
+  }
+
+  .brand {
+    gap: 0.5rem;
+  }
+
   .brand-tag {
     display: none;
+  }
+
+  .header-actions {
+    gap: 0.5rem;
+  }
+
+  .lang-switch {
+    font-size: 0.75rem;
+  }
+
+  .header-repo {
+    padding: 0.36rem 0.62rem;
+    font-size: 0.78rem;
   }
 
   .hero-actions {
@@ -814,4 +882,87 @@ a {
   .btn {
     width: 100%;
   }
+}
+
+/* Simplified Chinese typography and CJK layout refinements */
+:root:lang(zh-CN) {
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino,
+    Georgia, "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC",
+    "Microsoft YaHei", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas,
+    "Liberation Mono", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei",
+    monospace;
+}
+
+html:lang(zh-CN) {
+  line-height: 1.72;
+  line-break: strict;
+  overflow-wrap: break-word;
+}
+
+:lang(zh-CN) .brand-tag,
+:lang(zh-CN) .eyebrow,
+:lang(zh-CN) .section-index,
+:lang(zh-CN) .note-kicker {
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-size: 0.78rem;
+}
+
+:lang(zh-CN) .nav-list a {
+  white-space: nowrap;
+}
+
+:lang(zh-CN) .hero-title {
+  font-size: clamp(1.7rem, 2.85vw, 2.65rem);
+  line-height: 1.24;
+  letter-spacing: 0;
+}
+
+:lang(zh-CN) .section-title {
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+:lang(zh-CN) .closing-title {
+  line-height: 1.26;
+  letter-spacing: 0;
+}
+
+:lang(zh-CN) .hero-lead,
+:lang(zh-CN) .section-intro,
+:lang(zh-CN) .body-copy,
+:lang(zh-CN) .lead-copy,
+:lang(zh-CN) .rule-strip-item p,
+:lang(zh-CN) .detail-notes dd,
+:lang(zh-CN) .plain-list li,
+:lang(zh-CN) .note-block p,
+:lang(zh-CN) .spec-row p {
+  line-height: 1.75;
+}
+
+:lang(zh-CN) .rule-strip-item h3,
+:lang(zh-CN) .note-block h3 {
+  line-height: 1.35;
+}
+
+:lang(zh-CN) .detail-notes dt,
+:lang(zh-CN) .spec-row h3 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+:lang(zh-CN) .media-caption {
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+:lang(zh-CN) .footer-colophon {
+  line-height: 1.65;
 }

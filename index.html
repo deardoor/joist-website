@@ -6,6 +6,9 @@
   <title>Joist — Open-source desktop workbench for your coding agents</title>
   <meta name="description" content="Joist brings your existing Codex and Antigravity CLIs together, organizes isolated Git worktrees and versions, and leaves the tools you already trust in charge.">
   <meta name="theme-color" content="#F6F3EC">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="zh-CN" href="./zh/">
+  <link rel="alternate" hreflang="x-default" href="./">
   <link rel="icon" type="image/svg+xml" href="./assets/joist.svg">
   <link rel="stylesheet" href="./styles.css">
 </head>
@@ -32,10 +35,18 @@
         </ul>
       </nav>
 
-      <a class="header-repo" href="https://github.com/deardoor/joist" target="_blank" rel="noopener noreferrer">
-        <span>GitHub</span>
-        <span class="external-arrow" aria-hidden="true">&#8599;</span>
-      </a>
+      <div class="header-actions">
+        <nav class="lang-switch" aria-label="Language">
+          <a href="./" lang="en" hreflang="en" aria-current="page" aria-label="English">EN</a>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <a href="./zh/" lang="zh-CN" hreflang="zh-CN">中文</a>
+        </nav>
+
+        <a class="header-repo" href="https://github.com/deardoor/joist" target="_blank" rel="noopener noreferrer">
+          <span>GitHub</span>
+          <span class="external-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
     </div>
   </header>
 
