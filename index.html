@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joist — Open-source desktop workbench for your coding agents</title>
+  <meta name="description" content="Joist brings your existing Codex and Antigravity CLIs together, organizes isolated Git worktrees and versions, and leaves the tools you already trust in charge.">
+  <meta name="theme-color" content="#F6F3EC">
+  <link rel="icon" type="image/svg+xml" href="./assets/joist.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="Joist home">
+        <img class="brand-mark" src="./assets/joist.svg" alt="" width="30" height="30">
+        <span class="brand-lockup">
+          <span class="brand-name">Joist</span>
+          <span class="brand-tag">Open source</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#architecture">Philosophy</a></li>
+          <li><a href="#workflow">Worktrees</a></li>
+          <li><a href="#handoff">Handoff</a></li>
+          <li><a href="#feedback">Feedback</a></li>
+          <li><a href="#workspaces">Workspaces</a></li>
+        </ul>
+      </nav>
+
+      <a class="header-repo" href="https://github.com/deardoor/joist" target="_blank" rel="noopener noreferrer">
+        <span>GitHub</span>
+        <span class="external-arrow" aria-hidden="true">&#8599;</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 01. Hero -->
+    <section id="top" class="band hero" aria-labelledby="hero-title">
+      <div class="shell">
+        <div class="hero-grid">
+          <div class="hero-primary">
+            <p class="eyebrow">
+              <span class="eyebrow-rule" aria-hidden="true"></span>
+              Open-source desktop software
+            </p>
+            <h1 id="hero-title" class="hero-title">
+              Keep your agents.<br>
+              Give them a workbench.
+            </h1>
+            <p class="hero-lead">
+              Joist brings your existing Codex and Antigravity CLIs together, organizes isolated Git worktrees and versions, and leaves the tools you already trust in charge.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://github.com/deardoor/joist" target="_blank" rel="noopener noreferrer">
+                View on GitHub
+                <span class="external-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+              <a class="btn btn-secondary" href="#workflow">
+                See the workflow
+                <span class="down-arrow" aria-hidden="true">&#8595;</span>
+              </a>
+            </div>
+          </div>
+
+          <figure class="media-figure hero-figure">
+            <div class="media-stage">
+              <img
+                src="./assets/media/hero-workspace.webp"
+                alt="Joist desktop workspace showing an active task session, an applied navigation layout revision, and the live preview of this website side by side."
+                width="1420"
+                height="852"
+                decoding="async"
+                fetchpriority="high"
+              >
+            </div>
+            <figcaption class="media-caption media-caption-with-action">
+              <span>This website, built and reviewed inside Joist.</span>
+              <a class="caption-link" href="./assets/media/hero-workspace.webp" target="_blank" rel="noopener noreferrer">View full screenshot <span aria-hidden="true">&#8599;</span></a>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Low-intrusion architecture strip -->
+    <section id="architecture" class="band strip-band" aria-labelledby="architecture-title">
+      <div class="shell">
+        <div class="section-header">
+          <p class="section-index">01 &mdash; Philosophy</p>
+          <h2 id="architecture-title" class="section-title">Low-intrusion by design.</h2>
+          <p class="section-intro">
+            A desktop coordination layer around the CLIs and Git workflows you already run, without asking you to restructure your repository.
+          </p>
+        </div>
+
+        <ol class="rule-strip">
+          <li class="rule-strip-item">
+            <span class="strip-num">A</span>
+            <h3>Your CLIs stay in charge</h3>
+            <p>
+              Joist invokes your local Codex and Antigravity CLIs directly instead of replacing them with a proprietary agent wrapper.
+            </p>
+          </li>
+          <li class="rule-strip-item">
+            <span class="strip-num">B</span>
+            <h3>Light repository footprint</h3>
+            <p>
+              Tasks run in managed worktrees while Joist keeps its own metadata outside your repository commits, with no bespoke project config required to start.
+            </p>
+          </li>
+          <li class="rule-strip-item">
+            <span class="strip-num">C</span>
+            <h3>Explicit human review</h3>
+            <p>
+              Changes stay isolated until you inspect the diff and choose when to apply them. Standard Git history and your editor remain the source of truth.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 03. Worktrees and versions -->
+    <section id="workflow" class="band" aria-labelledby="workflow-title">
+      <div class="shell">
+        <div class="split-band split-media-right">
+          <div class="editorial-col">
+            <p class="section-index">02 &mdash; Worktrees &amp; Versions</p>
+            <h2 id="workflow-title" class="section-title">Parallel tasks, clear diffs.</h2>
+            <p class="body-copy">
+              Each task gets an isolated Git worktree anchored to a project version, keeping concurrent edits legible and separate from your active checkout.
+            </p>
+            <dl class="detail-notes">
+              <div>
+                <dt>Isolated worktrees</dt>
+                <dd>Run tasks in parallel without stepping on an in-progress working tree.</dd>
+              </div>
+              <div>
+                <dt>Reviewable diffs</dt>
+                <dd>Inspect file-by-file changes before applying work to a branch or version.</dd>
+              </div>
+              <div>
+                <dt>Conflict assistance</dt>
+                <dd>When parallel changes overlap during apply, Joist surfaces the conflict clearly and assists with resolution rather than hiding it.</dd>
+              </div>
+            </dl>
+          </div>
+
+          <figure class="media-figure">
+            <div class="media-stage">
+              <img
+                src="./assets/media/worktree-review.webp"
+                alt="Joist Changes view showing six modified files, line addition and deletion counts, an Apply action, and a unified diff beside the task session."
+                width="1420"
+                height="852"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <figcaption class="media-caption media-caption-with-action">
+              <span>Genuine task edits inspected file by file in the Joist diff view before applying.</span>
+              <a class="caption-link" href="./assets/media/worktree-review.webp" target="_blank" rel="noopener noreferrer">View full screenshot <span aria-hidden="true">&#8599;</span></a>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Same-session agent handoff & conversation quoting -->
+    <section id="handoff" class="band strip-band" aria-labelledby="handoff-title">
+      <div class="shell">
+        <div class="asymmetric-text-band">
+          <div class="section-spine">
+            <p class="section-index">03 &mdash; Continuity</p>
+            <h2 id="handoff-title" class="section-title">Keep the thread across agents.</h2>
+          </div>
+
+          <div class="section-canvas">
+            <p class="lead-copy">
+              Switch between Codex and Antigravity inside the same working session so context remains attached to the worktree instead of starting over in a blank tab.
+            </p>
+
+            <div class="two-col-notes">
+              <article class="note-block">
+                <p class="note-kicker">Same-session handoff</p>
+                <h3>Change CLIs mid-task</h3>
+                <p>
+                  Draft a plan in one CLI, hand the active session to another for implementation or critique, and preserve the shared timeline.
+                </p>
+              </article>
+
+              <article class="note-block">
+                <p class="note-kicker">Quote, reference &amp; annotate</p>
+                <h3>Point to exact passages</h3>
+                <p>
+                  Quote lines from earlier responses, reference prior turns, and attach annotations so follow-up prompts stay brief and verifiable.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. DOM selection and visual feedback -->
+    <section id="feedback" class="band" aria-labelledby="feedback-title">
+      <div class="shell">
+        <div class="split-band split-media-left">
+          <figure class="media-figure">
+            <div class="media-stage media-stage-video">
+              <video
+                controls
+                muted
+                playsinline
+                preload="metadata"
+                poster="./assets/media/dom-feedback-poster.webp"
+                width="888"
+                height="533"
+                aria-label="Edited 10-second muted screen recording showing DOM element selection on this website preview and submitting a visual annotation inside Joist"
+              >
+                <source src="./assets/media/dom-feedback.mp4" type="video/mp4">
+                Your browser does not support embedded MP4 video. The preview shows selecting a DOM element in Joist and attaching a visual annotation.
+              </video>
+            </div>
+            <figcaption class="media-caption">
+              Edited 10-second capture: selecting <code>ul.nav-list</code> in the live preview, adding a note, and verifying the updated layout.
+            </figcaption>
+          </figure>
+
+          <div class="editorial-col">
+            <p class="section-index">04 &mdash; Visual Feedback</p>
+            <h2 id="feedback-title" class="section-title">Select the element directly.</h2>
+            <p class="body-copy">
+              Click rendered DOM nodes inside a live local preview and attach structured visual feedback directly to your agent session instead of describing selectors in prose.
+            </p>
+            <ul class="plain-list">
+              <li>Inspect rendered elements in context while reviewing a local build.</li>
+              <li>Bind annotations to concrete DOM nodes so revisions target the right component.</li>
+              <li>Used during development of this site to fix the narrow-screen navigation wrap.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. General workspaces, multiple versions & deliberate publishing -->
+    <section id="workspaces" class="band" aria-labelledby="workspaces-title">
+      <div class="shell">
+        <div class="asymmetric-text-band">
+          <div class="section-spine">
+            <p class="section-index">05 &mdash; Beyond Git</p>
+            <h2 id="workspaces-title" class="section-title">General workspaces and deliberate release.</h2>
+            <p class="body-copy">
+              Alongside Git repositories, Joist organizes non-Git folders, parallel version tracks, and explicit publishing steps.
+            </p>
+          </div>
+
+          <div class="section-canvas">
+            <div class="stacked-specs">
+              <div class="spec-row">
+                <h3>Non-Git workspaces</h3>
+                <p>Run agent sessions across writing, research, and media directories without forcing every folder into Git.</p>
+              </div>
+              <div class="spec-row">
+                <h3>Multiple versions</h3>
+                <p>Keep exploratory drafts and version tracks separated so parallel directions remain easy to compare.</p>
+              </div>
+              <div class="spec-row">
+                <h3>Private to public</h3>
+                <p>Work privately, inspect diffs on your own terms, and treat publishing to an open-source repository as an explicit step.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. Open-source closing band -->
+    <section id="source" class="band closing-band" aria-labelledby="source-title">
+      <div class="shell">
+        <div class="closing-grid">
+          <div class="closing-main">
+            <p class="section-index">06 &mdash; Open Source</p>
+            <h2 id="source-title" class="closing-title">Built in the open.</h2>
+            <p class="body-copy">
+              Joist is open source. Explore the project on GitHub.
+            </p>
+          </div>
+          <div class="closing-action">
+            <a class="btn btn-primary btn-large" href="https://github.com/deardoor/joist" target="_blank" rel="noopener noreferrer">
+              View on GitHub
+              <span class="external-arrow" aria-hidden="true">&#8599;</span>
+            </a>
+            <p class="repo-url">https://github.com/deardoor/joist</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img class="brand-mark" src="./assets/joist.svg" alt="" width="22" height="22">
+          <span>Joist &mdash; Open-source desktop workbench.</span>
+        </div>
+
+        <div class="footer-links">
+          <a href="#top">Top</a>
+          <a href="#workflow">Worktrees</a>
+          <a href="#feedback">Feedback</a>
+          <a href="https://github.com/deardoor/joist" target="_blank" rel="noopener noreferrer">
+            GitHub <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+      </div>
+
+      <p class="footer-colophon">
+        Designed and built with Joist by Xiaochunzi, the creator’s ChatGPT assistant.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
