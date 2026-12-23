@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Joist — Open-source desktop workbench for your coding agents</title>
-  <meta name="description" content="Joist brings your existing Codex and Antigravity CLIs together, organizes isolated Git worktrees and versions, and leaves the tools you already trust in charge.">
+  <title>Joist — Desktop workbench for Codex and Antigravity CLIs</title>
+  <meta name="description" content="Run the Codex and Antigravity CLIs you already use. Joist handles task scheduling, Git worktrees, versions, and merges outside the agent without a blanket host workflow playbook.">
   <meta name="theme-color" content="#F6F3EC">
   <link rel="alternate" hreflang="en" href="./">
   <link rel="alternate" hreflang="zh-CN" href="./zh/">
@@ -27,11 +27,12 @@
 
       <nav class="site-nav" aria-label="Primary">
         <ul class="nav-list">
-          <li><a href="#architecture">Philosophy</a></li>
+          <li><a href="#architecture">Principle</a></li>
+          <li><a href="#compare">Compare</a></li>
           <li><a href="#workflow">Worktrees</a></li>
           <li><a href="#handoff">Handoff</a></li>
           <li><a href="#feedback">Feedback</a></li>
-          <li><a href="#workspaces">Workspaces</a></li>
+          <li><a href="#workspaces">Projects</a></li>
         </ul>
       </nav>
 
@@ -51,29 +52,24 @@
   </header>
 
   <main id="main">
-    <!-- 01. Hero -->
+    <!-- Hero -->
     <section id="top" class="band hero" aria-labelledby="hero-title">
       <div class="shell">
         <div class="hero-grid">
           <div class="hero-primary">
-            <p class="eyebrow">
-              <span class="eyebrow-rule" aria-hidden="true"></span>
-              Open-source desktop software
-            </p>
             <h1 id="hero-title" class="hero-title">
-              Keep your agents.<br>
-              Give them a workbench.
+              <span class="hero-line">For non-developers.</span> <span class="hero-line">And developers who’d rather <span class="nowrap">not be.</span></span>
             </h1>
             <p class="hero-lead">
-              Joist brings your existing Codex and Antigravity CLIs together, organizes isolated Git worktrees and versions, and leaves the tools you already trust in charge.
+              Use Codex and Antigravity as they are. Joist coordinates tasks, versions, worktrees, and merges without imposing a workflow through long built-in prompts.
             </p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="https://github.com/deardoor/joist" target="_blank" rel="noopener noreferrer">
                 View on GitHub
                 <span class="external-arrow" aria-hidden="true">&#8599;</span>
               </a>
-              <a class="btn btn-secondary" href="#workflow">
-                See the workflow
+              <a class="btn btn-secondary" href="#compare">
+                See the comparison
                 <span class="down-arrow" aria-hidden="true">&#8595;</span>
               </a>
             </div>
@@ -99,65 +95,220 @@
       </div>
     </section>
 
-    <!-- 02. Low-intrusion architecture strip -->
+    <!-- Core principle -->
     <section id="architecture" class="band strip-band" aria-labelledby="architecture-title">
       <div class="shell">
         <div class="section-header">
-          <p class="section-index">01 &mdash; Philosophy</p>
-          <h2 id="architecture-title" class="section-title">Low-intrusion by design.</h2>
+          <h2 id="architecture-title" class="section-title">Low intrusion. Native agents.</h2>
           <p class="section-intro">
-            A desktop coordination layer around the CLIs and Git workflows you already run, without asking you to restructure your repository.
+            Joist keeps task scheduling and Git state outside the agent so your CLIs keep their own engineering behavior and project instructions.
           </p>
         </div>
 
         <ol class="rule-strip">
           <li class="rule-strip-item">
-            <span class="strip-num">A</span>
-            <h3>Your CLIs stay in charge</h3>
+            <h3>Native persistent protocols</h3>
             <p>
-              Joist invokes your local Codex and Antigravity CLIs directly instead of replacing them with a proprietary agent wrapper.
+              Codex runs via the official app-server protocol with its native modes; Antigravity runs via ACP. Their own CLI behavior and repository instructions stay first-class.
             </p>
           </li>
           <li class="rule-strip-item">
-            <span class="strip-num">B</span>
-            <h3>Light repository footprint</h3>
+            <h3>Narrow context, no blanket playbook</h3>
             <p>
-              Tasks run in managed worktrees while Joist keeps its own metadata outside your repository commits, with no bespoke project config required to start.
+              Regular requests are not wrapped in a host-imposed workflow playbook. Joist adds feature-specific context only when needed&mdash;for handoffs, explicit references, attached DOM context, side sessions, memory, or optional MCP extensions.
             </p>
           </li>
           <li class="rule-strip-item">
-            <span class="strip-num">C</span>
-            <h3>Explicit human review</h3>
+            <h3>Git mechanics outside the agent</h3>
             <p>
-              Changes stay isolated until you inspect the diff and choose when to apply them. Standard Git history and your editor remain the source of truth.
+              Version &rarr; isolated task worktree &rarr; diff review &rarr; explicit Apply with conflict assistance &rarr; commit and merge. Branch mechanics stay in the desktop layer rather than in agent prompts.
             </p>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- 03. Worktrees and versions -->
-    <section id="workflow" class="band" aria-labelledby="workflow-title">
+    <!-- Factual comparison -->
+    <section id="compare" class="band" aria-labelledby="compare-title">
+      <div class="shell">
+        <div class="section-header">
+          <h2 id="compare-title" class="section-title">How host tools compare.</h2>
+          <p class="section-intro">
+            How much does the host direct the agent, and how is work organized?
+          </p>
+        </div>
+
+        <table class="compare-table" role="table">
+          <caption class="sr-only">Comparison of agent integration, host instruction approach, and work organization across Joist and six other agent workbench tools.</caption>
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">Tool</th>
+              <th scope="col" role="columnheader">Agent integration</th>
+              <th scope="col" role="columnheader">Host instruction approach</th>
+              <th scope="col" role="columnheader">Work organization</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr class="is-joist" role="row">
+              <th scope="row" role="rowheader">
+                <span class="compare-tool-name">Joist</span>
+                <span class="compare-sources">
+                  <a href="https://github.com/deardoor/joist" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+                </span>
+              </th>
+              <td role="cell" data-label="Agent integration">
+                Codex via official app-server protocol (native modes); Antigravity via ACP.
+              </td>
+              <td role="cell" data-label="Host instruction approach">
+                Native prompt path for regular requests; no broad default workflow playbook. Adds targeted context only for active features (handoff, references, DOM node, side sessions, memory, optional MCP).
+              </td>
+              <td role="cell" data-label="Work organization">
+                Version-anchored task worktrees, diff review, explicit Apply and conflict assistance, repeated Codex &harr; Antigravity handoffs in one session, plus non-Git projects.
+              </td>
+            </tr>
+
+            <tr role="row">
+              <th scope="row" role="rowheader">
+                <span class="compare-tool-name">Orca</span>
+                <span class="compare-sources">
+                  <a href="https://orca.dev/docs/agents/native-chat" target="_blank" rel="noopener noreferrer">Native Chat &#8599;</a>
+                  <a href="https://orca.dev/docs/cli/orchestration" target="_blank" rel="noopener noreferrer">Orchestration &#8599;</a>
+                </span>
+              </th>
+              <td role="cell" data-label="Agent integration">
+                Installed agents via raw CLI or structured Chat UI.
+              </td>
+              <td role="cell" data-label="Host instruction approach">
+                Supervised dispatch worker mode documents a dispatch preamble (communication and completion rules); ordinary raw CLI is a separate mode.
+              </td>
+              <td role="cell" data-label="Work organization">
+                Run/task dispatch workers and Git worktrees.
+              </td>
+            </tr>
+
+            <tr role="row">
+              <th scope="row" role="rowheader">
+                <span class="compare-tool-name">T3 Code</span>
+                <span class="compare-sources">
+                  <a href="https://github.com/pingdotgg/t3code/blob/main/packages/provider-core/src/server/orchestrationInstructions.ts" target="_blank" rel="noopener noreferrer">orchestrationInstructions.ts &#8599;</a>
+                </span>
+              </th>
+              <td role="cell" data-label="Agent integration">
+                Provider integrations with installed agents, including ACP.
+              </td>
+              <td role="cell" data-label="Host instruction approach">
+                Public source appends or wraps ACP client instructions on first prompt or mode/tool change (conditioned on available tools, not every turn) with delegation, routing, and tool-use guidance.
+              </td>
+              <td role="cell" data-label="Work organization">
+                Tasks, Git worktrees, and agent delegation.
+              </td>
+            </tr>
+
+            <tr role="row">
+              <th scope="row" role="rowheader">
+                <span class="compare-tool-name">Conductor</span>
+                <span class="compare-sources">
+                  <a href="https://www.conductor.build/docs/concepts/parallel-agents" target="_blank" rel="noopener noreferrer">Parallel Agents &#8599;</a>
+                  <a href="https://www.conductor.build/docs/concepts/agent-modes" target="_blank" rel="noopener noreferrer">Agent Modes &#8599;</a>
+                </span>
+              </th>
+              <td role="cell" data-label="Agent integration">
+                Parallel native-agent sessions inside workspaces.
+              </td>
+              <td role="cell" data-label="Host instruction approach">
+                Not specified in reviewed docs.
+              </td>
+              <td role="cell" data-label="Work organization">
+                Workspace-centered: separate workspace branches/worktrees or multiple chats per workspace.
+              </td>
+            </tr>
+
+            <tr role="row">
+              <th scope="row" role="rowheader">
+                <span class="compare-tool-name">Paradev</span>
+                <span class="compare-tool-formerly">(formerly Superset)</span>
+                <span class="compare-sources">
+                  <a href="https://github.com/ParadevAI/Paradev" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+                  <a href="https://paradev.com/blog/a-new-name" target="_blank" rel="noopener noreferrer">Rename note &#8599;</a>
+                </span>
+              </th>
+              <td role="cell" data-label="Agent integration">
+                Installed CLI agents via terminal or chat.
+              </td>
+              <td role="cell" data-label="Host instruction approach">
+                Not specified (routine instruction injection not assessed).
+              </td>
+              <td role="cell" data-label="Work organization">
+                Per-task Git worktrees and branches, terminal, and diff/PR review.
+              </td>
+            </tr>
+
+            <tr role="row">
+              <th scope="row" role="rowheader">
+                <span class="compare-tool-name">Emdash Classic</span>
+                <span class="compare-sources">
+                  <a href="https://emdash.com/docs/tasks" target="_blank" rel="noopener noreferrer">Tasks docs &#8599;</a>
+                  <a href="https://emdash.com/blog/what-is-emdash" target="_blank" rel="noopener noreferrer">Overview &#8599;</a>
+                </span>
+              </th>
+              <td role="cell" data-label="Agent integration">
+                Installed CLI and ACP agents via chat and terminal.
+              </td>
+              <td role="cell" data-label="Host instruction approach">
+                Not specified (routine instruction injection not assessed).
+              </td>
+              <td role="cell" data-label="Work organization">
+                Per-task isolated worktrees and branches with issue-linked tasks.
+              </td>
+            </tr>
+
+            <tr role="row">
+              <th scope="row" role="rowheader">
+                <span class="compare-tool-name">Paseo</span>
+                <span class="compare-sources">
+                  <a href="https://github.com/getpaseo/paseo" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+                </span>
+              </th>
+              <td role="cell" data-label="Agent integration">
+                Multi-provider native tools, config, and skills with cross-provider agent creation and communication.
+              </td>
+              <td role="cell" data-label="Host instruction approach">
+                Not specified (routine instruction injection not assessed).
+              </td>
+              <td role="cell" data-label="Work organization">
+                Worktree per parallel task, diffs, and PRs.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="compare-note">
+          Public documentation/source reviewed December 2026; features vary by version/mode. ‘Not specified’ means no claim is made.
+        </p>
+      </div>
+    </section>
+
+    <!-- Worktrees and versions -->
+    <section id="workflow" class="band strip-band" aria-labelledby="workflow-title">
       <div class="shell">
         <div class="split-band split-media-right">
           <div class="editorial-col">
-            <p class="section-index">02 &mdash; Worktrees &amp; Versions</p>
-            <h2 id="workflow-title" class="section-title">Parallel tasks, clear diffs.</h2>
+            <h2 id="workflow-title" class="section-title">Versions, worktrees, and merges.</h2>
             <p class="body-copy">
-              Each task gets an isolated Git worktree anchored to a project version, keeping concurrent edits legible and separate from your active checkout.
+              Each task gets an isolated Git worktree anchored to a project version, keeping concurrent edits separate from your active checkout until you review and apply them.
             </p>
             <dl class="detail-notes">
               <div>
-                <dt>Isolated worktrees</dt>
-                <dd>Run tasks in parallel without stepping on an in-progress working tree.</dd>
+                <dt>Version &rarr; isolated worktree</dt>
+                <dd>Run tasks in parallel off a chosen version without disturbing your working tree.</dd>
               </div>
               <div>
-                <dt>Reviewable diffs</dt>
-                <dd>Inspect file-by-file changes before applying work to a branch or version.</dd>
+                <dt>Review diff &amp; explicit Apply</dt>
+                <dd>Inspect file-by-file changes before applying a task to your branch or version.</dd>
               </div>
               <div>
-                <dt>Conflict assistance</dt>
-                <dd>When parallel changes overlap during apply, Joist surfaces the conflict clearly and assists with resolution rather than hiding it.</dd>
+                <dt>Assisted conflict handling</dt>
+                <dd>When parallel edits overlap during apply, Joist surfaces the conflict and assists with resolution before commit and merge.</dd>
               </div>
             </dl>
           </div>
@@ -182,34 +333,31 @@
       </div>
     </section>
 
-    <!-- 04. Same-session agent handoff & conversation quoting -->
-    <section id="handoff" class="band strip-band" aria-labelledby="handoff-title">
+    <!-- Same-session agent handoff & quoting -->
+    <section id="handoff" class="band" aria-labelledby="handoff-title">
       <div class="shell">
         <div class="asymmetric-text-band">
           <div class="section-spine">
-            <p class="section-index">03 &mdash; Continuity</p>
-            <h2 id="handoff-title" class="section-title">Keep the thread across agents.</h2>
+            <h2 id="handoff-title" class="section-title">Same-session handoff and references.</h2>
           </div>
 
           <div class="section-canvas">
             <p class="lead-copy">
-              Switch between Codex and Antigravity inside the same working session so context remains attached to the worktree instead of starting over in a blank tab.
+              Switch back and forth between Codex and Antigravity repeatedly inside one Joist session, with no fixed Joist handoff-count limit. Each CLI still operates within its own native context window and model behavior.
             </p>
 
             <div class="two-col-notes">
               <article class="note-block">
-                <p class="note-kicker">Same-session handoff</p>
-                <h3>Change CLIs mid-task</h3>
+                <h3>Repeated Codex &harr; Antigravity handoffs</h3>
                 <p>
-                  Draft a plan in one CLI, hand the active session to another for implementation or critique, and preserve the shared timeline.
+                  Pass work back and forth on the same task worktree as often as needed. Joist transfers focused handoff context rather than assuming identical native memory across tools.
                 </p>
               </article>
 
               <article class="note-block">
-                <p class="note-kicker">Quote, reference &amp; annotate</p>
-                <h3>Point to exact passages</h3>
+                <h3>Quotes, references, and annotations</h3>
                 <p>
-                  Quote lines from earlier responses, reference prior turns, and attach annotations so follow-up prompts stay brief and verifiable.
+                  Quote lines from earlier responses, reference specific turns, and attach annotations so follow-up prompts point to exact passages instead of repeating the thread.
                 </p>
               </article>
             </div>
@@ -218,8 +366,8 @@
       </div>
     </section>
 
-    <!-- 05. DOM selection and visual feedback -->
-    <section id="feedback" class="band" aria-labelledby="feedback-title">
+    <!-- DOM selection and visual feedback -->
+    <section id="feedback" class="band strip-band" aria-labelledby="feedback-title">
       <div class="shell">
         <div class="split-band split-media-left">
           <figure class="media-figure">
@@ -244,14 +392,13 @@
           </figure>
 
           <div class="editorial-col">
-            <p class="section-index">04 &mdash; Visual Feedback</p>
-            <h2 id="feedback-title" class="section-title">Select the element directly.</h2>
+            <h2 id="feedback-title" class="section-title">DOM element annotation.</h2>
             <p class="body-copy">
-              Click rendered DOM nodes inside a live local preview and attach structured visual feedback directly to your agent session instead of describing selectors in prose.
+              Click a rendered element in the live local preview to attach the exact DOM node and a screenshot directly to your agent prompt for targeted changes.
             </p>
             <ul class="plain-list">
-              <li>Inspect rendered elements in context while reviewing a local build.</li>
-              <li>Bind annotations to concrete DOM nodes so revisions target the right component.</li>
+              <li>Attach the exact DOM node instead of describing selectors and positions in prose.</li>
+              <li>Include a captured screenshot alongside your note so visual edits stay concrete.</li>
               <li>Used during development of this site to fix the narrow-screen navigation wrap.</li>
             </ul>
           </div>
@@ -259,31 +406,30 @@
       </div>
     </section>
 
-    <!-- 06. General workspaces, multiple versions & deliberate publishing -->
+    <!-- General projects & deliberate publishing -->
     <section id="workspaces" class="band" aria-labelledby="workspaces-title">
       <div class="shell">
         <div class="asymmetric-text-band">
           <div class="section-spine">
-            <p class="section-index">05 &mdash; Beyond Git</p>
-            <h2 id="workspaces-title" class="section-title">General workspaces and deliberate release.</h2>
+            <h2 id="workspaces-title" class="section-title">General projects and publishing.</h2>
             <p class="body-copy">
-              Alongside Git repositories, Joist organizes non-Git folders, parallel version tracks, and explicit publishing steps.
+              Alongside Git repositories, Joist handles plain folders, parallel version tracks, and explicit private-to-public publishing.
             </p>
           </div>
 
           <div class="section-canvas">
             <div class="stacked-specs">
               <div class="spec-row">
-                <h3>Non-Git workspaces</h3>
-                <p>Run agent sessions across writing, research, and media directories without forcing every folder into Git.</p>
+                <h3>Non-Git projects</h3>
+                <p>Run agent sessions in writing, research, or media folders without turning every directory into a Git repository.</p>
               </div>
               <div class="spec-row">
                 <h3>Multiple versions</h3>
-                <p>Keep exploratory drafts and version tracks separated so parallel directions remain easy to compare.</p>
+                <p>Keep exploratory drafts and version tracks separated so parallel directions stay easy to compare.</p>
               </div>
               <div class="spec-row">
                 <h3>Private to public</h3>
-                <p>Work privately, inspect diffs on your own terms, and treat publishing to an open-source repository as an explicit step.</p>
+                <p>Work privately, inspect diffs locally, and treat publishing to a public repository as an explicit step.</p>
               </div>
             </div>
           </div>
@@ -291,15 +437,14 @@
       </div>
     </section>
 
-    <!-- 07. Open-source closing band -->
+    <!-- Open-source closing band -->
     <section id="source" class="band closing-band" aria-labelledby="source-title">
       <div class="shell">
         <div class="closing-grid">
           <div class="closing-main">
-            <p class="section-index">06 &mdash; Open Source</p>
-            <h2 id="source-title" class="closing-title">Built in the open.</h2>
+            <h2 id="source-title" class="closing-title">Open source.</h2>
             <p class="body-copy">
-              Joist is open source. Explore the project on GitHub.
+              Follow the Joist project on GitHub. Public source release in preparation.
             </p>
           </div>
           <div class="closing-action">
@@ -324,6 +469,7 @@
 
         <div class="footer-links">
           <a href="#top">Top</a>
+          <a href="#compare">Compare</a>
           <a href="#workflow">Worktrees</a>
           <a href="#feedback">Feedback</a>
           <a href="https://github.com/deardoor/joist" target="_blank" rel="noopener noreferrer">
