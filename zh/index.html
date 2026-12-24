@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Joist — 面向 Codex 与 Antigravity CLI 的开源桌面调度层</title>
-  <meta name="description" content="直接运行你本机已有的 Codex 与 Antigravity CLI。Joist 作为低侵入调度层，在 Agent 之外管理任务、版本、Worktree 与冲突合并，不强加内置工作流提示词。">
+  <title>Joist — 面向 Codex 与 Antigravity CLI 的开源桌面工作台</title>
+  <meta name="description" content="保留原生 Codex 与 Antigravity 的工作方式，让并行开发、版本管理和多 Agent 协作更简单，不用长篇预置提示词替 Agent 决定如何工作。">
   <meta name="theme-color" content="#F6F3EC">
   <link rel="alternate" hreflang="en" href="../">
   <link rel="alternate" hreflang="zh-CN" href="./">
@@ -27,12 +27,12 @@
 
       <nav class="site-nav" aria-label="主导航">
         <ul class="nav-list">
-          <li><a href="#architecture">设计原则</a></li>
-          <li><a href="#compare">对比</a></li>
-          <li><a href="#workflow">Worktree</a></li>
-          <li><a href="#handoff">会话切换</a></li>
+          <li><a href="#values">低侵入</a></li>
+          <li><a href="#versions">版本流</a></li>
+          <li><a href="#handoff">多 Agent</a></li>
           <li><a href="#feedback">DOM 批注</a></li>
-          <li><a href="#workspaces">通用项目</a></li>
+          <li><a href="#remote">远程开发</a></li>
+          <li><a href="#compare">工具对比</a></li>
         </ul>
       </nav>
 
@@ -61,15 +61,15 @@
               <span class="hero-line">给非<span class="nowrap">技术人员</span>，</span><span class="hero-line hero-line-clause">也给不想再当<span class="nowrap">技术人员</span>的</span><span class="hero-line"><span class="nowrap">技术人员。</span></span>
             </h1>
             <p class="hero-lead">
-              保留原生 Codex 与 Antigravity 的工作方式。Joist 负责任务调度、版本、Worktree 和合并，不靠长篇内置提示词干预 Agent。
+              保留原生 Codex 与 Antigravity 的工作方式，让并行开发、版本管理和多 Agent 协作更简单。
             </p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="https://github.com/deardoor/joist" target="_blank" rel="noopener noreferrer">
                 前往 GitHub
                 <span class="external-arrow" aria-hidden="true">&#8599;</span>
               </a>
-              <a class="btn btn-secondary" href="#compare">
-                查看对比
+              <a class="btn btn-secondary" href="#values">
+                了解核心价值
                 <span class="down-arrow" aria-hidden="true">&#8595;</span>
               </a>
             </div>
@@ -95,220 +95,62 @@
       </div>
     </section>
 
-    <!-- Core principle -->
-    <section id="architecture" class="band strip-band" aria-labelledby="architecture-title">
+    <!-- 01. Low intrusion -->
+    <section id="values" class="band strip-band" aria-labelledby="value-01-title">
       <div class="shell">
         <div class="section-header">
-          <h2 id="architecture-title" class="section-title">低侵入，保留原生 Agent。</h2>
+          <p class="value-index" aria-hidden="true">01</p>
+          <h2 id="value-01-title" class="section-title">低侵入，尊重原生 Agent。</h2>
           <p class="section-intro">
-            低侵入设计：保留本地 CLI 原有的工程行为与项目规则，把任务调度和状态管理放在 Agent 之外。
+            原生 Agent 在不断进化，工作流、工具调用、上下文管理和项目规则都是重要的工程积累。Joist 尊重这些能力，不用长篇预置提示词替 Agent 决定如何工作。
           </p>
         </div>
 
         <ol class="rule-strip">
           <li class="rule-strip-item">
-            <h3>原生持久协议接入</h3>
+            <h3>原生协议接入</h3>
             <p>
-              Codex 通过官方 app-server 协议及原生模式运行，Antigravity 通过 ACP 接入。各自原有的 CLI 行为与项目指令文件保持一等地位。
+              Codex 通过官方 app-server 协议及原生模式运行，Antigravity 通过 ACP 接入，保留各自的配置、项目规则和工作方式。
             </p>
           </li>
           <li class="rule-strip-item">
-            <h3>按需附带上下文，不套统一剧本</h3>
+            <h3>不预设统一工作流</h3>
             <p>
-              常规请求不会被宿主包上一层统一的工作流提示词。仅在使用会话切换、显式引用、DOM 节点上下文、辅助会话、记忆或可选 MCP 扩展时，按需附带对应功能上下文。
+              常规请求按原生方式执行，不套统一的流程提示词；特定功能（如会话切换、引用、DOM 批注、辅助会话、记忆或可选 MCP）按需附加相关上下文。
             </p>
           </li>
           <li class="rule-strip-item">
-            <h3>在 Agent 之外管好版本与合并</h3>
+            <h3>在提示词之外做编排</h3>
             <p>
-              版本 &rarr; 独立任务 Worktree &rarr; diff 审阅 &rarr; 显式应用与冲突协助 &rarr; 提交合并。Git 流程由调度层收口，不必让 Agent 在分支状态里自行摸索。
+              任务调度、版本隔离、diff 审阅与合并流程都在桌面层完成，让 Agent 专注于实际任务。
             </p>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- Factual comparison -->
-    <section id="compare" class="band" aria-labelledby="compare-title">
-      <div class="shell">
-        <div class="section-header">
-          <h2 id="compare-title" class="section-title">与同类工具的差异。</h2>
-          <p class="section-intro">
-            宿主对 Agent 的干预程度有多深，工作又是如何组织的？
-          </p>
-        </div>
-
-        <table class="compare-table" role="table">
-          <caption class="sr-only">Joist 与六款 Agent 工作台工具在 Agent 接入、宿主指令方式与任务组织方式上的事实对比。</caption>
-          <thead role="rowgroup">
-            <tr role="row">
-              <th scope="col" role="columnheader">工具</th>
-              <th scope="col" role="columnheader">Agent 接入</th>
-              <th scope="col" role="columnheader">宿主指令方式</th>
-              <th scope="col" role="columnheader">任务组织方式</th>
-            </tr>
-          </thead>
-          <tbody role="rowgroup">
-            <tr class="is-joist" role="row">
-              <th scope="row" role="rowheader">
-                <span class="compare-tool-name">Joist</span>
-                <span class="compare-sources">
-                  <a href="https://github.com/deardoor/joist" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
-                </span>
-              </th>
-              <td role="cell" data-label="Agent 接入">
-                Codex 走官方 app-server 协议（原生模式）；Antigravity 走 ACP。
-              </td>
-              <td role="cell" data-label="宿主指令方式">
-                常规请求走原生提示通道，无默认统一工作流剧本；仅在接力、引用、DOM 节点、辅助会话、记忆或可选 MCP 启用时附带定向上下文。
-              </td>
-              <td role="cell" data-label="任务组织方式">
-                按版本管理的任务 Worktree、diff 审阅、显式应用与冲突合并协助；同一会话可反复切换 Codex &harr; Antigravity，也支持非 Git 通用项目。
-              </td>
-            </tr>
-
-            <tr role="row">
-              <th scope="row" role="rowheader">
-                <span class="compare-tool-name">Orca</span>
-                <span class="compare-sources">
-                  <a href="https://orca.dev/docs/agents/native-chat" target="_blank" rel="noopener noreferrer">Native Chat &#8599;</a>
-                  <a href="https://orca.dev/docs/cli/orchestration" target="_blank" rel="noopener noreferrer">Orchestration &#8599;</a>
-                </span>
-              </th>
-              <td role="cell" data-label="Agent 接入">
-                通过原生 CLI 或结构化 Chat UI 运行已安装 Agent。
-              </td>
-              <td role="cell" data-label="宿主指令方式">
-                受管分发 Worker 模式在文档中说明了含通信与完成规则的前置指令；普通原生 CLI 属于另一运行模式。
-              </td>
-              <td role="cell" data-label="任务组织方式">
-                基于运行/任务分发 Worker 与 Git Worktree 组织任务。
-              </td>
-            </tr>
-
-            <tr role="row">
-              <th scope="row" role="rowheader">
-                <span class="compare-tool-name">T3 Code</span>
-                <span class="compare-sources">
-                  <a href="https://github.com/pingdotgg/t3code/blob/main/packages/provider-core/src/server/orchestrationInstructions.ts" target="_blank" rel="noopener noreferrer">orchestrationInstructions.ts &#8599;</a>
-                </span>
-              </th>
-              <td role="cell" data-label="Agent 接入">
-                通过 Provider 集成已安装 Agent（含 ACP）。
-              </td>
-              <td role="cell" data-label="宿主指令方式">
-                公开源码在首次提示或模式/工具变化时（视可用工具而定，非每轮追加）为 ACP 附带或包裹客户端指令，包含委派、路由与工具使用指引。
-              </td>
-              <td role="cell" data-label="任务组织方式">
-                任务、Git Worktree 与 Agent 委派。
-              </td>
-            </tr>
-
-            <tr role="row">
-              <th scope="row" role="rowheader">
-                <span class="compare-tool-name">Conductor</span>
-                <span class="compare-sources">
-                  <a href="https://www.conductor.build/docs/concepts/parallel-agents" target="_blank" rel="noopener noreferrer">Parallel Agents &#8599;</a>
-                  <a href="https://www.conductor.build/docs/concepts/agent-modes" target="_blank" rel="noopener noreferrer">Agent Modes &#8599;</a>
-                </span>
-              </th>
-              <td role="cell" data-label="Agent 接入">
-                在工作区内运行并行原生 Agent 会话。
-              </td>
-              <td role="cell" data-label="宿主指令方式">
-                已审阅文档未说明。
-              </td>
-              <td role="cell" data-label="任务组织方式">
-                以工作区为中心：独立工作区分支/Worktree，或同一工作区多会话。
-              </td>
-            </tr>
-
-            <tr role="row">
-              <th scope="row" role="rowheader">
-                <span class="compare-tool-name">Paradev</span>
-                <span class="compare-tool-formerly">（原 Superset）</span>
-                <span class="compare-sources">
-                  <a href="https://github.com/ParadevAI/Paradev" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
-                  <a href="https://paradev.com/blog/a-new-name" target="_blank" rel="noopener noreferrer">更名说明 &#8599;</a>
-                </span>
-              </th>
-              <td role="cell" data-label="Agent 接入">
-                通过终端或聊天界面运行已安装的 CLI Agent。
-              </td>
-              <td role="cell" data-label="宿主指令方式">
-                未说明（未评估常规指令注入）。
-              </td>
-              <td role="cell" data-label="任务组织方式">
-                按任务隔离 Git Worktree 与分支，配套终端及 diff/PR 审阅。
-              </td>
-            </tr>
-
-            <tr role="row">
-              <th scope="row" role="rowheader">
-                <span class="compare-tool-name">Emdash Classic</span>
-                <span class="compare-sources">
-                  <a href="https://emdash.com/docs/tasks" target="_blank" rel="noopener noreferrer">Tasks 文档 &#8599;</a>
-                  <a href="https://emdash.com/blog/what-is-emdash" target="_blank" rel="noopener noreferrer">产品介绍 &#8599;</a>
-                </span>
-              </th>
-              <td role="cell" data-label="Agent 接入">
-                通过聊天与终端运行已安装的 CLI/ACP Agent。
-              </td>
-              <td role="cell" data-label="宿主指令方式">
-                未说明（未评估常规指令注入）。
-              </td>
-              <td role="cell" data-label="任务组织方式">
-                按任务隔离 Worktree 与分支，支持关联 Issue。
-              </td>
-            </tr>
-
-            <tr role="row">
-              <th scope="row" role="rowheader">
-                <span class="compare-tool-name">Paseo</span>
-                <span class="compare-sources">
-                  <a href="https://github.com/getpaseo/paseo" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
-                </span>
-              </th>
-              <td role="cell" data-label="Agent 接入">
-                多 Provider 原生工具、配置与技能，支持跨 Provider 创建 Agent 与通信。
-              </td>
-              <td role="cell" data-label="宿主指令方式">
-                未说明（未评估常规指令注入）。
-              </td>
-              <td role="cell" data-label="任务组织方式">
-                每个并行任务独立 Worktree，配合 diff 与 PR。
-              </td>
-            </tr>
-          </tbody>
-        </table>
-
-        <p class="compare-note">
-          基于 2026 年 12 月审阅的公开文档/源码整理；具体特性随版本与模式而异。“未说明”表示不作断言。
-        </p>
-      </div>
-    </section>
-
-    <!-- Worktrees and versions -->
-    <section id="workflow" class="band strip-band" aria-labelledby="workflow-title">
+    <!-- 02. Versions instead of raw worktrees -->
+    <section id="versions" class="band" aria-labelledby="value-02-title">
       <div class="shell">
         <div class="split-band split-media-right">
           <div class="editorial-col">
-            <h2 id="workflow-title" class="section-title">版本、Worktree 与冲突合并。</h2>
+            <p class="value-index" aria-hidden="true">02</p>
+            <h2 id="value-02-title" class="section-title">并行开发，只需关心版本。</h2>
             <p class="body-copy">
-              每个任务都从指定版本拉出独立 Git Worktree，并发改动互不打架，审阅 diff 确认后再显式应用。
+              同时推进多个任务，不必手动管理分支和 Worktree。Joist 把复杂的 Git 流程抽象成简单的版本与任务，让你专注开发。
             </p>
             <dl class="detail-notes">
               <div>
-                <dt>版本 &rarr; 独立 Worktree</dt>
-                <dd>按版本创建并行任务 Worktree，不污染当前检出的工作目录。</dd>
+                <dt>从版本发起并行任务</dt>
+                <dd>围绕选定版本为每个任务自动建立隔离 Worktree，不打扰当前工作目录，也无需手动维护分支。</dd>
               </div>
               <div>
-                <dt>逐文件 diff 与显式应用</dt>
-                <dd>应用到目标分支或版本前，按文件检视每一处修改。</dd>
+                <dt>审阅、应用、提交与合并</dt>
+                <dd>在同一界面逐文件检视改动，确认无误后再显式应用、提交并合回主线。</dd>
               </div>
               <div>
-                <dt>冲突合并协助</dt>
-                <dd>并行修改重叠时明确标出冲突，协助完成解决后再提交合并。</dd>
+                <dt>Agent 协助处理合并冲突</dt>
+                <dd>并行改动出现重叠时，Joist 会清晰标出冲突，并交由当前 Agent 协助或自动处理，最终仍由你审阅结果后再完成合并。</dd>
               </div>
             </dl>
           </div>
@@ -333,41 +175,37 @@
       </div>
     </section>
 
-    <!-- Same-session agent handoff & quoting -->
-    <section id="handoff" class="band" aria-labelledby="handoff-title">
+    <!-- 03 & 04. Repeated handoffs & Conversation-level extensions -->
+    <section id="session" class="band strip-band" aria-label="多 Agent 切换与对话级扩展">
       <div class="shell">
-        <div class="asymmetric-text-band">
-          <div class="section-spine">
-            <h2 id="handoff-title" class="section-title">同一会话来回切换与引用。</h2>
-          </div>
-
-          <div class="section-canvas">
-            <p class="lead-copy">
-              在同一个 Joist 会话中可在 Codex 与 Antigravity 之间反复来回切换，Joist 不设固定的切换次数上限。各 Agent 仍运行在各自的原生上下文窗口与行为边界内。
+        <div class="value-pair">
+          <article id="handoff" class="value-pair-item" aria-labelledby="value-03-title">
+            <p class="value-index" aria-hidden="true">03</p>
+            <h2 id="value-03-title" class="section-title">同一会话，多个 Agent 反复接力。</h2>
+            <p class="body-copy">
+              在同一个 Joist 会话和任务中，先让一个 Agent 制定方案，再交给另一个 Agent 独立审阅或挑刺，随后切回继续执行。Joist 不设切换次数上限，各 Agent 仍运行在各自的原生上下文窗口和行为边界内。
             </p>
+            <p class="value-detail">
+              引入独立视角交叉复核，能尽早发现盲区与偏差，不必重开线程或重建现场。
+            </p>
+          </article>
 
-            <div class="two-col-notes">
-              <article class="note-block">
-                <h3>Codex &harr; Antigravity 反复接力</h3>
-                <p>
-                  围绕同一任务 Worktree 按需多次交接方案、实现与复核。切换时传递定向交接上下文，而不假定两款 CLI 拥有完全等价的原生记忆。
-                </p>
-              </article>
-
-              <article class="note-block">
-                <h3>引用、关联与批注</h3>
-                <p>
-                  引用历史回复中的具体片段、关联前置轮次并附带批注，让后续指令直指问题所在，不必反复复述上下文。
-                </p>
-              </article>
-            </div>
-          </div>
+          <article id="extensions" class="value-pair-item" aria-labelledby="value-04-title">
+            <p class="value-index" aria-hidden="true">04</p>
+            <h2 id="value-04-title" class="section-title">批注、引用与跨会话引用。</h2>
+            <p class="body-copy">
+              支持对单条消息添加批注、精准引用历史回复片段、关联前置轮次，并显式引入其他会话中的上下文。
+            </p>
+            <p class="value-detail">
+              只把与下一步相关的上下文交给 Agent，不必反复复述背景或整段复制聊天记录。
+            </p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- DOM selection and visual feedback -->
-    <section id="feedback" class="band strip-band" aria-labelledby="feedback-title">
+    <!-- 05. Precise DOM feedback -->
+    <section id="feedback" class="band" aria-labelledby="value-05-title">
       <div class="shell">
         <div class="split-band split-media-left">
           <figure class="media-figure">
@@ -392,16 +230,46 @@
           </figure>
 
           <div class="editorial-col">
-            <h2 id="feedback-title" class="section-title">DOM 精准批注。</h2>
+            <p class="value-index" aria-hidden="true">05</p>
+            <h2 id="value-05-title" class="section-title">精确的 DOM 视觉反馈。</h2>
             <p class="body-copy">
-              在本地实时预览中直接点选页面元素，将对应的精确 DOM 节点与截图一并附带进会话，用于定向修改。
+              在本地实时预览中直接点选页面元素，将对应的 DOM 节点、截图与批注说明一并附带进提示词。
             </p>
             <ul class="plain-list">
-              <li>直接绑定目标 DOM 节点，不必用大段文字描述选择器和页面位置。</li>
-              <li>随批注附带截图，让界面修改有明确的视觉依据。</li>
+              <li>直接指向目标页面元素，不必用大段文字描述选择器和位置。</li>
+              <li>结合 DOM 信息与视觉截图，显著减少界面微调时的来回沟通。</li>
               <li>本网站开发期间，即用该能力定位并修复了窄屏导航换行问题。</li>
             </ul>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 & 07. Built-in Chrome Use & Remote Development -->
+    <section id="environment" class="band strip-band" aria-label="内置浏览器与远程开发">
+      <div class="shell">
+        <div class="value-pair">
+          <article id="chrome" class="value-pair-item" aria-labelledby="value-06-title">
+            <p class="value-index" aria-hidden="true">06</p>
+            <h2 id="value-06-title" class="section-title">内置 Chrome Use。</h2>
+            <p class="body-copy">
+              复用已授权的 Chrome 浏览器环境，通过 Chrome CDP 与 MCP 集成完成真实的浏览器自动化任务，而不只是静态预览网页。
+            </p>
+            <p class="value-detail">
+              Agent 可在你明确授权的浏览器环境中检查实时页面、验证交互流程并执行实际网页操作。
+            </p>
+          </article>
+
+          <article id="remote" class="value-pair-item" aria-labelledby="value-07-title">
+            <p class="value-index" aria-hidden="true">07</p>
+            <h2 id="value-07-title" class="section-title">远程开发。</h2>
+            <p class="body-copy">
+              通过直连或 SSH 隧道安全连接到另一台机器上的 Joist，在本地桌面端直接操作远端项目。
+            </p>
+            <p class="value-detail">
+              例如在 MacBook 上下达指令并审阅改动，同时让 Agent 在 Mac mini 上运行，直接利用那台机器本地的代码仓库与开发环境。
+            </p>
+          </article>
         </div>
       </div>
     </section>
@@ -413,7 +281,7 @@
           <div class="section-spine">
             <h2 id="workspaces-title" class="section-title">通用项目与可控发布。</h2>
             <p class="body-copy">
-              除 Git 仓库外，Joist 同样支持普通文件夹、多版本并行，以及明确的私有到公开发布步骤。
+              除 Git 仓库外，Joist 同样支持普通文件夹、多版本并行，以及从私有迭代到公开发布的明确边界。
             </p>
           </div>
 
@@ -421,7 +289,7 @@
             <div class="stacked-specs">
               <div class="spec-row">
                 <h3>非 Git 通用项目</h3>
-                <p>在写作、调研或素材目录中直接开展 Agent 会话，不必强行把每个目录纳入 Git。</p>
+                <p>在写作、调研或本地文档目录中直接开展 Agent 会话，不必把每个目录都纳入 Git。</p>
               </div>
               <div class="spec-row">
                 <h3>多版本分轨</h3>
@@ -429,11 +297,89 @@
               </div>
               <div class="spec-row">
                 <h3>私有到公开</h3>
-                <p>先在本地私有迭代并审阅 diff，把发布到公开仓库当作一道明确、可控的步骤。</p>
+                <p>先在本地私有迭代并审阅 diff，把发布到公开仓库当作一道明确的步骤。</p>
               </div>
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Comparing multi-agent orchestration tools -->
+    <section id="compare" class="band strip-band" aria-labelledby="compare-title">
+      <div class="shell">
+        <div class="section-header">
+          <h2 id="compare-title" class="section-title">同类多 Agent 编排工具对比</h2>
+          <p class="section-intro">
+            多 Agent 编排工具的一项关键取舍，在于工具是否会附加额外提示词来引导 Agent。以下仅对比已公开记录的提示词介入方式。
+          </p>
+        </div>
+
+        <table class="compare-table" role="table">
+          <caption class="sr-only">Joist、Orca 与 T3 Code 在已公开记录的提示词介入方式与适用模式上的对比。</caption>
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">工具</th>
+              <th scope="col" role="columnheader">提示词介入方式</th>
+              <th scope="col" role="columnheader">适用模式</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr class="is-joist" role="row">
+              <th scope="row" role="rowheader">
+                <span class="compare-tool-name">Joist</span>
+                <span class="compare-sources">
+                  <a href="https://github.com/deardoor/joist" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+                </span>
+              </th>
+              <td role="cell" data-label="提示词介入方式">
+                常规请求不套统一工作流提示词；按需补充功能上下文。
+              </td>
+              <td role="cell" data-label="适用模式">
+                Codex（官方 app-server 协议及原生模式）与 Antigravity（ACP）。
+              </td>
+            </tr>
+
+            <tr role="row">
+              <th scope="row" role="rowheader">
+                <span class="compare-tool-name">Orca</span>
+                <span class="compare-sources">
+                  <a href="https://orca.dev/docs/cli/orchestration" target="_blank" rel="noopener noreferrer">Orchestration &#8599;</a>
+                  <a href="https://orca.dev/docs/agents/native-chat" target="_blank" rel="noopener noreferrer">Native Chat &#8599;</a>
+                </span>
+              </th>
+              <td role="cell" data-label="提示词介入方式">
+                受管任务分发模式附加通信与完成规则。
+              </td>
+              <td role="cell" data-label="适用模式">
+                仅该 Worker 模式；原生 CLI 另行运行。
+              </td>
+            </tr>
+
+            <tr role="row">
+              <th scope="row" role="rowheader">
+                <span class="compare-tool-name">T3 Code</span>
+                <span class="compare-sources">
+                  <a href="https://github.com/pingdotgg/t3code/blob/main/packages/provider-core/src/server/orchestrationInstructions.ts" target="_blank" rel="noopener noreferrer">源码 &#8599;</a>
+                </span>
+              </th>
+              <td role="cell" data-label="提示词介入方式">
+                公开源码为 ACP 附加委派、路由与工具使用指引。
+              </td>
+              <td role="cell" data-label="适用模式">
+                首次提示或模式/工具变化且匹配可用工具时生效，非每轮追加。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="compare-takeaway">
+          原生编程 CLI 迭代很快。减少预置提示词干预、把编排留在工具层，能更直接地承接上游能力的持续演进。
+        </p>
+
+        <p class="compare-note">
+          基于 2026 年 12 月公开文档及源码；取决于实际模式与版本。
+        </p>
       </div>
     </section>
 
@@ -469,9 +415,10 @@
 
         <div class="footer-links">
           <a href="#top">返回顶部</a>
-          <a href="#compare">对比</a>
-          <a href="#workflow">Worktree</a>
+          <a href="#values">低侵入</a>
+          <a href="#versions">版本流</a>
           <a href="#feedback">DOM 批注</a>
+          <a href="#compare">工具对比</a>
           <a href="https://github.com/deardoor/joist" target="_blank" rel="noopener noreferrer">
             GitHub <span aria-hidden="true">&#8599;</span>
           </a>

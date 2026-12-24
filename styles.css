@@ -441,6 +441,15 @@ a {
 }
 
 /* Section typography */
+.value-index {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--timber-ink);
+}
+
 .section-title {
   margin: 0 0 0.9rem;
   font-family: var(--font-serif);
@@ -453,7 +462,7 @@ a {
 
 .section-intro {
   margin: 0;
-  max-width: 44rem;
+  max-width: 46rem;
   font-size: 1rem;
   color: var(--ink-secondary);
 }
@@ -465,12 +474,13 @@ a {
   color: var(--ink-secondary);
 }
 
-.lead-copy {
-  margin: 0 0 1.75rem;
-  font-size: clamp(1rem, 1.22vw, 1.1rem);
+.value-detail {
+  margin: 0;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.925rem;
   line-height: 1.62;
   color: var(--ink);
-  max-width: 46rem;
 }
 
 /* Alternating subtle surface */
@@ -522,6 +532,35 @@ a {
   color: var(--ink-secondary);
 }
 
+/* Two-column paired value spreads (03/04 and 06/07) */
+.value-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--ink);
+}
+
+.value-pair-item {
+  min-width: 0;
+  padding: 1.55rem 2.25rem 0.25rem 0;
+  border-right: 1px solid var(--rule);
+  scroll-margin-top: 5.5rem;
+}
+
+.value-pair-item:last-child {
+  padding-right: 0;
+  padding-left: 2.25rem;
+  border-right: 0;
+}
+
+.value-pair-item .section-title {
+  font-size: clamp(1.42rem, 2.1vw, 1.85rem);
+  line-height: 1.2;
+}
+
+.value-pair-item .body-copy {
+  margin-bottom: 1.1rem;
+}
+
 /* Editorial comparison table */
 .compare-table {
   width: 100%;
@@ -531,7 +570,7 @@ a {
 }
 
 .compare-table thead th {
-  padding: 0.75rem 0.85rem;
+  padding: 0.75rem 0.95rem;
   text-align: left;
   vertical-align: bottom;
   font-family: var(--font-mono);
@@ -544,31 +583,27 @@ a {
 }
 
 .compare-table thead th:first-child {
-  width: 18%;
+  width: 22%;
   padding-left: 0;
 }
 
 .compare-table thead th:nth-child(2) {
-  width: 23%;
+  width: 46%;
 }
 
 .compare-table thead th:nth-child(3) {
   width: 32%;
-}
-
-.compare-table thead th:nth-child(4) {
-  width: 27%;
   padding-right: 0;
 }
 
 .compare-table tbody th,
 .compare-table tbody td {
-  padding: 0.92rem 0.85rem;
+  padding: 0.95rem 0.95rem;
   vertical-align: top;
   text-align: left;
   border-bottom: 1px solid var(--rule);
-  font-size: 0.895rem;
-  line-height: 1.56;
+  font-size: 0.905rem;
+  line-height: 1.58;
   color: var(--ink-secondary);
   overflow-wrap: break-word;
 }
@@ -586,24 +621,16 @@ a {
 .compare-tool-name {
   display: block;
   font-family: var(--font-serif);
-  font-size: 1.02rem;
+  font-size: 1.04rem;
   font-weight: 600;
   line-height: 1.25;
   color: var(--ink);
 }
 
-.compare-tool-formerly {
-  display: block;
-  margin-top: 0.12rem;
-  font-family: var(--font-sans);
-  font-size: 0.76rem;
-  color: var(--ink-muted);
-}
-
 .compare-sources {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.18rem 0.6rem;
+  gap: 0.18rem 0.65rem;
   margin-top: 0.35rem;
   font-family: var(--font-mono);
   font-size: 0.69rem;
@@ -626,7 +653,7 @@ a {
 }
 
 .compare-table tbody tr.is-joist th {
-  padding-left: 0.85rem;
+  padding-left: 0.95rem;
   box-shadow: inset 3px 0 0 var(--timber-rule);
 }
 
@@ -635,7 +662,7 @@ a {
 }
 
 .compare-table tbody tr.is-joist td:last-child {
-  padding-right: 0.85rem;
+  padding-right: 0.95rem;
 }
 
 .compare-table tbody tr.is-joist th,
@@ -643,8 +670,19 @@ a {
   border-bottom-color: rgba(122, 82, 38, 0.28);
 }
 
+.compare-takeaway {
+  margin: 1.35rem 0 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--timber-rule);
+  max-width: 52rem;
+  font-size: 0.95rem;
+  line-height: 1.62;
+  color: var(--ink);
+}
+
 .compare-note {
   margin: 0.95rem 0 0;
+  max-width: 56rem;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   line-height: 1.55;
@@ -717,7 +755,7 @@ a {
   background-color: var(--timber-rule);
 }
 
-/* Editorial two-column spreads (Handoff & Workspaces) */
+/* Editorial two-column spread (Workspaces) */
 .asymmetric-text-band {
   display: grid;
   grid-template-columns: minmax(0, 0.74fr) minmax(0, 1.26fr);
@@ -728,30 +766,6 @@ a {
 .section-spine .body-copy {
   margin-bottom: 0;
   max-width: 26rem;
-}
-
-.two-col-notes {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem 2.25rem;
-  border-top: 1px solid var(--rule-strong);
-  padding-top: 1.35rem;
-}
-
-.note-block h3 {
-  margin: 0 0 0.45rem;
-  font-family: var(--font-serif);
-  font-size: 1.18rem;
-  font-weight: 400;
-  line-height: 1.28;
-  color: var(--ink);
-}
-
-.note-block p {
-  margin: 0;
-  font-size: 0.925rem;
-  line-height: 1.62;
-  color: var(--ink-secondary);
 }
 
 /* Compact editorial spec list */
@@ -787,7 +801,7 @@ a {
 
 /* Closing open-source band */
 .closing-band {
-  background-color: var(--paper-alt);
+  background-color: var(--paper);
   border-bottom: 1px solid var(--rule-strong);
   padding-block: clamp(2.5rem, 4.2vw, 3.5rem);
 }
@@ -830,6 +844,7 @@ a {
 
 /* Compact footer */
 .site-footer {
+  background-color: var(--paper-alt);
   padding-block: 1.4rem;
   font-size: 0.84rem;
   color: var(--ink-muted);
@@ -936,6 +951,22 @@ a {
   .band {
     scroll-margin-top: 7.25rem;
   }
+
+  .value-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .value-pair-item {
+    padding: 1.35rem 0 1.6rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+    scroll-margin-top: 7.25rem;
+  }
+
+  .value-pair-item:last-child {
+    padding: 1.5rem 0 0;
+    border-bottom: 0;
+  }
 }
 
 /* Stacked readable comparison rows on narrow viewports (zero horizontal overflow at 390px / 320px) */
@@ -1016,11 +1047,6 @@ a {
 }
 
 @media (max-width: 760px) {
-  .two-col-notes {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.35rem;
-  }
-
   .spec-row {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.25rem;
@@ -1040,7 +1066,8 @@ a {
     padding-block: 0.18rem;
   }
 
-  .band {
+  .band,
+  .value-pair-item {
     scroll-margin-top: 8.75rem;
   }
 }
@@ -1139,18 +1166,17 @@ html:lang(zh-CN) {
 :lang(zh-CN) .hero-lead,
 :lang(zh-CN) .section-intro,
 :lang(zh-CN) .body-copy,
-:lang(zh-CN) .lead-copy,
+:lang(zh-CN) .value-detail,
 :lang(zh-CN) .rule-strip-item p,
 :lang(zh-CN) .compare-table tbody td,
+:lang(zh-CN) .compare-takeaway,
 :lang(zh-CN) .detail-notes dd,
 :lang(zh-CN) .plain-list li,
-:lang(zh-CN) .note-block p,
 :lang(zh-CN) .spec-row p {
   line-height: 1.74;
 }
 
-:lang(zh-CN) .rule-strip-item h3,
-:lang(zh-CN) .note-block h3 {
+:lang(zh-CN) .rule-strip-item h3 {
   line-height: 1.36;
 }
 
