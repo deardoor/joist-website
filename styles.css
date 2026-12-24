@@ -568,6 +568,53 @@ a {
   margin-bottom: 1.1rem;
 }
 
+/* Section 03 (#handoff) full-width editorial layout with embedded handoff demo */
+#session .value-pair {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#session .value-pair-item {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  column-gap: clamp(1.6rem, 3.8vw, 3.75rem);
+  align-items: start;
+  padding: 1.65rem 0 2rem;
+  border-right: 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+#session .value-pair-item:last-child {
+  padding: 1.65rem 0 0.25rem;
+  border-bottom: 0;
+}
+
+#session .value-pair-item .value-index {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+#session .value-pair-item .section-title {
+  grid-column: 1;
+  grid-row: 2 / span 2;
+  margin-bottom: 0;
+}
+
+#session .value-pair-item .body-copy {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+#session .value-pair-item .value-detail {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.handoff-figure {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  margin-top: clamp(1.5rem, 2.8vw, 2.15rem);
+}
+
 /* Editorial comparison table */
 .compare-table {
   width: 100%;
@@ -978,6 +1025,23 @@ a {
   .value-pair-item:last-child {
     padding: 1.5rem 0 0;
     border-bottom: 0;
+  }
+
+  #session .value-pair-item {
+    display: block;
+    padding: 1.35rem 0 1.6rem;
+  }
+
+  #session .value-pair-item:last-child {
+    padding: 1.5rem 0 0;
+  }
+
+  #session .value-pair-item .section-title {
+    margin-bottom: 0.9rem;
+  }
+
+  .handoff-figure {
+    margin-top: 1.35rem;
   }
 }
 
